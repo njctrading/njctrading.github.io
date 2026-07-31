@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANJING J&amp;C TRADING | Knitwear Since 2006 | Better Quality, Best Price</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #FAF7F2;
+    --bg-warm: #F5EFE6;
+    --bg-dark: #2C1810;
+    --chocolate: #3D2817;
+    --bronze: #B8935A;
+    --bronze-light: #D4B87A;
+    --gold-pale: #E8D5B0;
+    --text: #2A2A2A;
+    --text-sub: #6B5D4F;
+    --text-light: #9B8B7A;
+    --white: #FFFFFF;
+    --border: #E0D6C8;
+    --card-shadow: 0 4px 24px rgba(44,24,16,0.06);
+    --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg-cream);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.25rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all var(--transition);
+  }
+  .nav.scrolled {
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+    padding: 0.75rem 4rem;
+  }
+  .nav-logo {
+    display: flex; align-items: center;
+    transition: opacity var(--transition);
+  }
+  .nav-logo img {
+    height: 44px; width: auto; display: block;
+    background: rgba(255,255,255,0.92);
+    border-radius: 4px; padding: 4px 8px;
+    transition: background var(--transition);
+  }
+  .nav.scrolled .nav-logo img {
+    background: transparent; padding: 0;
+  }
+  .nav-logo:hover { opacity: 0.85; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav.scrolled .nav-links a { color: var(--text-sub); }
+  .nav.scrolled .nav-links a:hover { color: var(--chocolate); }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--bronze); transition: width var(--transition);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--bronze); color: var(--white) !important;
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    font-size: 0.8rem !important; font-weight: 500 !important;
+    letter-spacing: 1px !important;
+    transition: background var(--transition) !important;
+  }
+  .nav-cta:hover { background: #A07E4A !important; }
+  .nav-cta::after { display: none !important; }
+  .lang-switch {
+    display: flex; align-items: center; gap: 0;
+    font-size: 0.75rem; letter-spacing: 1px; margin-left: 1.2rem;
+  }
+  .lang-switch .lang-opt {
+    padding: 0.3rem 0.55rem; border-radius: 3px; cursor: pointer;
+    transition: all var(--transition); color: rgba(255,255,255,0.6);
+  }
+  .lang-switch .lang-divider { color: rgba(255,255,255,0.3); font-size: 0.7rem; }
+  .nav.scrolled .lang-switch .lang-divider { color: var(--text-light); }
+  .nav.scrolled .lang-switch .lang-opt { color: var(--text-sub); }
+  .lang-switch .lang-opt:hover { color: var(--bronze) !important; }
+  .lang-switch .lang-opt.active {
+    background: var(--bronze); color: var(--white) !important; cursor: default;
+  }
+  .nav.scrolled .lang-switch .lang-opt.active { color: var(--white) !important; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2C1810 0%, #3D2817 40%, #4A3020 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; overflow: hidden;
+    padding: 8rem 2rem 6rem;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(184,147,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(212,184,122,0.08) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 20px);
+  }
+  .hero-content {
+    position: relative; z-index: 2; max-width: 860px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--bronze-light);
+    border: 1px solid var(--bronze);
+    padding: 0.4rem 1.4rem; border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 300; color: var(--bg-cream);
+    line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: 1px;
+  }
+  .hero h1 em { font-style: italic; color: var(--bronze); }
+  .hero p {
+    font-size: 1.1rem; color: rgba(245,239,230,0.7);
+    max-width: 560px; margin: 0 auto 3rem;
+    font-weight: 300; line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 0.9rem 2.2rem;
+    font-family: var(--sans); font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all var(--transition); cursor: pointer;
+  }
+  .btn-primary { background: var(--bronze); color: var(--white); border: 1px solid var(--bronze); }
+  .btn-primary:hover { background: transparent; color: var(--bronze); }
+  .btn-outline { background: transparent; color: var(--bg-cream); border: 1px solid rgba(245,239,230,0.3); }
+  .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); }
+
+  /* ── Section ── */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-family: var(--sans); font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--bronze);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 400; color: var(--chocolate); line-height: 1.25;
+    margin-bottom: 1rem; letter-spacing: 0.5px;
+  }
+  .section-subtitle {
+    color: var(--text-sub); font-size: 1rem; font-weight: 300;
+    max-width: 560px; line-height: 1.7;
+  }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+
+  /* ── Trust Bar ── */
+  .trust-bar {
+    background: var(--white); padding: 3rem 4rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; border-bottom: 1px solid var(--border);
+  }
+  .trust-item { text-align: center; }
+  .trust-number {
+    font-family: var(--serif); font-size: 2.6rem; font-weight: 600;
+    color: var(--chocolate); line-height: 1;
+  }
+  .trust-number span { color: var(--bronze); }
+  .trust-label { font-size: 0.8rem; color: var(--text-sub); margin-top: 0.5rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── About ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-image {
+    position: relative; height: 480px; background: var(--bg-warm);
+    border-radius: 2px; overflow: hidden;
+  }
+  .about-image-placeholder {
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+  }
+  .about-image-tag {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: rgba(44, 24, 16, 0.85); color: var(--white);
+    padding: 0.5rem 1rem; font-size: 0.75rem; letter-spacing: 1.5px;
+    text-transform: uppercase; backdrop-filter: blur(6px);
+  }
+  .about-image::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 200px; height: 200px; border: 1px solid var(--bronze);
+    z-index: -1;
+  }
+  .about-text p {
+    color: var(--text-sub); font-size: 1.05rem; line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .about-feat { display: flex; align-items: flex-start; gap: 1rem; }
+  .about-feat-icon {
+    width: 40px; height: 40px; flex-shrink: 0; background: var(--bg-warm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; border-radius: 2px;
+  }
+  .about-feat h4 { font-size: 0.9rem; color: var(--chocolate); margin-bottom: 0.2rem; font-weight: 600; }
+  .about-feat p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 0; }
+
+  /* ── Capabilities ── */
+  .caps { background: var(--white); }
+  .caps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  }
+  .cap-card {
+    padding: 2.5rem 2rem; background: var(--bg-cream);
+    border-radius: 2px; transition: all var(--transition);
+    border: 1px solid transparent; text-align: center;
+  }
+  .cap-card:hover {
+    border-color: var(--border);
+    box-shadow: var(--card-shadow);
+    transform: translateY(-4px);
+  }
+  .cap-icon {
+    font-size: 2.4rem; margin-bottom: 1.2rem;
+    width: 72px; height: 72px; line-height: 72px;
+    margin: 0 auto 1.2rem; background: var(--white);
+    border-radius: 50%;
+  }
+  .cap-card h3 {
+    font-family: var(--serif); font-size: 1.3rem;
+    color: var(--chocolate); margin-bottom: 0.8rem; font-weight: 500;
+  }
+  .cap-card p { font-size: 0.88rem; color: var(--text-sub); line-height: 1.7; }
+
+  /* ── Products ── */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .product-card {
+    position: relative; overflow: hidden; border-radius: 2px;
+    cursor: pointer; aspect-ratio: 3/4;
+  }
+  .product-img {
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    transition: transform 0.8s ease;
+  }
+  .product-card:hover .product-img { transform: scale(1.05); }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,24,16,0.85) 0%, rgba(44,24,16,0.1) 50%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem; opacity: 0; transition: opacity var(--transition);
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-overlay h4 {
+    font-family: var(--serif); font-size: 1.4rem; color: var(--white); font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .product-overlay span { font-size: 0.8rem; color: var(--bronze-light); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── Factory Gallery ── */
+  .factory-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .factory-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 1/1; border-radius: 2px; cursor: pointer;
+  }
+  .factory-img {
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    transition: transform 0.6s ease;
+  }
+  .factory-item:hover .factory-img { transform: scale(1.08); }
+  .factory-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,24,16,0.75) 0%, transparent 60%);
+    display: flex; align-items: flex-end;
+    padding: 1rem; opacity: 0; transition: opacity 0.3s ease;
+  }
+  .factory-item:hover .factory-item-overlay { opacity: 1; }
+  .factory-item-overlay span {
+    color: var(--white); font-size: 0.8rem;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  @media (max-width: 900px) {
+    .factory-gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── Process ── */
+  .process { background: var(--bg-dark); }
+  .process .section-tag { color: var(--bronze-light); }
+  .process .section-title { color: var(--bg-cream); }
+  .process .section-subtitle { color: rgba(245,239,230,0.6); }
+  .process-timeline {
+    display: flex; gap: 0; position: relative;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .process-timeline::before {
+    content: ''; position: absolute; top: 36px; left: 40px; right: 40px;
+    height: 1px; background: rgba(184,147,90,0.3);
+  }
+  .process-step {
+    flex: 1; text-align: center; position: relative; z-index: 1;
+  }
+  .process-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--bg-dark); border: 1px solid var(--bronze);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.6rem;
+    color: var(--bronze); font-weight: 500;
+  }
+  .process-step h4 { color: var(--bg-cream); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .process-step p { color: rgba(245,239,230,0.5); font-size: 0.8rem; line-height: 1.6; max-width: 160px; margin: 0 auto; }
+
+  /* ── Quality ── */
+  .quality-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .quality-card {
+    background: var(--white); padding: 2rem;
+    border-radius: 2px; border: 1px solid var(--border);
+    text-align: center; transition: all var(--transition);
+  }
+  .quality-card:hover { border-color: var(--bronze); }
+  .quality-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .quality-card h4 { color: var(--chocolate); font-size: 0.95rem; margin-bottom: 0.5rem; font-weight: 600; }
+  .quality-card p { color: var(--text-sub); font-size: 0.85rem; line-height: 1.6; }
+
+  /* ── Clients ── */
+  .clients { background: var(--white); }
+  .client-logos {
+    display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap;
+  }
+  .client-logo {
+    padding: 1.5rem 2rem; background: var(--bg-cream);
+    border-radius: 2px; font-family: var(--serif);
+    font-size: 1.1rem; color: var(--text-light);
+    letter-spacing: 2px; text-align: center;
+    min-width: 160px; border: 1px solid var(--border);
+    transition: all var(--transition);
+  }
+  .client-logo:hover { border-color: var(--bronze); color: var(--chocolate); }
+
+  /* ── Factory ── */
+  .factory {
+    background: var(--bg-cream);
+    padding: 6rem 4rem;
+  }
+  .factory .section-header { text-align: center; margin-bottom: 1rem; }
+
+  /* ── Contact ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem;
+  }
+  .contact-info h3 { font-family: var(--serif); font-size: 2rem; color: var(--chocolate); font-weight: 400; margin-bottom: 1rem; }
+  .contact-info p { color: var(--text-sub); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .contact-detail-icon { font-size: 1.2rem; width: 32px; flex-shrink: 0; }
+  .contact-detail span { color: var(--text-sub); font-size: 0.9rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field label { font-size: 0.8rem; color: var(--text-sub); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .form-field input, .form-field textarea, .form-field select {
+    padding: 0.85rem 1rem; border: 1px solid var(--border);
+    border-radius: 2px; font-family: var(--sans); font-size: 0.9rem;
+    color: var(--text); background: var(--white);
+    transition: border-color var(--transition);
+  }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+    outline: none; border-color: var(--bronze);
+  }
+  .form-field textarea { resize: vertical; min-height: 120px; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--bg-dark); padding: 4rem 4rem 2rem;
+    color: rgba(245,239,230,0.5);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand h3 {
+    font-family: var(--serif); font-size: 1.8rem; color: var(--bg-cream);
+    font-weight: 500; letter-spacing: 2px; margin-bottom: 1rem;
+  }
+  .footer-brand img { height: 80px; width: auto; margin-bottom: 1rem; display: block; background: rgba(255,255,255,0.95); border-radius: 4px; padding: 8px 12px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h4 { color: var(--bronze); font-size: 0.8rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .footer-col a {
+    display: block; color: rgba(245,239,230,0.5);
+    text-decoration: none; font-size: 0.85rem;
+    margin-bottom: 0.6rem; transition: color var(--transition);
+  }
+  .footer-col a:hover { color: var(--bronze); }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,239,230,0.1);
+    padding-top: 2rem; text-align: center;
+    font-size: 0.8rem;
+  }
+
+  /* ── Animations ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .nav { padding: 1rem 2rem; }
+    .nav.scrolled { padding: 0.75rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 2rem; }
+    .caps-grid, .quality-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image { height: 360px; }
+    .process-timeline { flex-wrap: wrap; gap: 2rem; }
+    .process-timeline::before { display: none; }
+    .process-step { flex: 0 0 calc(33.333% - 1.34rem); }
+    .trust-bar { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 3rem 1.5rem; }
+    .caps-grid, .quality-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .process-timeline { flex-direction: column; align-items: center; }
+    .process-step { flex: 1; max-width: 280px; }
+    .trust-bar { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .client-logos { gap: 1.5rem; }
+    .client-logo { min-width: 120px; padding: 1rem 1.5rem; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ Navigation ════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo"><img src="images/logo.png" alt="Nanjing J&amp;C Trading"></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav.about">About</a></li>
+    <li><a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a></li>
+    <li><a href="#products" data-i18n="nav.products">Products</a></li>
+    <li><a href="#factory" data-i18n="nav.factory">Factory</a></li>
+    <li><a href="#process" data-i18n="nav.process">Process</a></li>
+    <li><a href="#quality" data-i18n="nav.quality">Quality</a></li>
+    <li><a href="#contact" class="nav-cta" data-i18n="nav.inquire">Inquire</a></li>
+    <li class="lang-switch">
+      <span class="lang-opt lang-en active" data-lang="en">EN</span>
+      <span class="lang-divider">|</span>
+      <span class="lang-opt lang-zh" data-lang="zh">中文</span>
+    </li>
+  </ul>
+</nav>
+
+<!-- ════════ Hero ════════ -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <span class="hero-tag" data-i18n="hero.tag">Est. 2006 &bull; Nanjing, China &bull; 南京杰之诚</span>
+    <h1 data-i18n="hero.title"><em>Better Quality</em>, Best Price</h1>
+    <p data-i18n="hero.subtitle">
+      NANJING J&amp;C TRADING CO.,LTD &mdash; a trusted knitwear sourcing partner with professional manufacturing expertise.
+      Guided by integrity and innovation, we deliver premium sweaters to 20+ countries across both hemispheres.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary" data-i18n="hero.btn_quote">Request a Quote</a>
+      <a href="#process" class="btn btn-outline" data-i18n="hero.btn_process">Our Process</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Trust Bar ════════ -->
+<div class="trust-bar">
+  <div class="trust-item fade-up">
+    <div class="trust-number">18<span>+</span></div>
+    <div class="trust-label" data-i18n="trust.years">Years of Experience</div>
+  </div>
+  <div class="trust-item fade-up">
+    <div class="trust-number">1.2<span>M</span></div>
+    <div class="trust-label" data-i18n="trust.annual">Annual Output (pcs)</div>
+  </div>
+  <div class="trust-item fade-up">
+    <div class="trust-number">100<span>K</span></div>
+    <div class="trust-label" data-i18n="trust.monthly">Monthly Capacity (pcs)</div>
+  </div>
+  <div class="trust-item fade-up">
+    <div class="trust-number">20<span>+</span></div>
+    <div class="trust-label" data-i18n="trust.countries">Export Countries</div>
+  </div>
+</div>
+
+<!-- ════════ About ════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image fade-up">
+      <div class="about-image-placeholder" style="background-image: url('images/image11.png');"></div>
+      <div class="about-image-tag" data-i18n="about.showroom">Nanjing Sample Showroom</div>
+    </div>
+    <div class="about-text fade-up">
+      <span class="section-tag" data-i18n="about.tag">About Us &bull; 关于我们</span>
+      <h2 class="section-title" data-i18n="about.title">Better Quality, Best Price</h2>
+      <p data-i18n="about.p1">
+        Since establishment in 2006, NANJING J&amp;C has earned an outstanding reputation in sweater exports
+        through professional manufacturing expertise. Guided by the principles of <strong>integrity and
+        innovation</strong>, we have achieved steady growth under our core philosophy: "Better Quality, Best Price."
+      </p>
+      <p data-i18n="about.p2">
+        南京杰之诚贸易有限公司成立于2006年，凭借在毛针织行业专业的制造经验和水平，已稳稳扎根于
+        针织毛衫出口领域。公司始终以<strong>"诚信为本、开拓创新"</strong>为发展根本，以专业知识为核心、
+        产品质量为生命、客户为上帝、具有竞争力的价格为目标，赢得了越来越多海内外客户的青睐。
+      </p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🏭</div>
+          <div>
+            <h4 data-i18n="about.f1.title">3 Audited Factories</h4>
+            <p data-i18n="about.f1.desc">BSCI, SEDEX, HIGG, ICS, SLOP &amp; FEM verified production network.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🧶</div>
+          <div>
+            <h4 data-i18n="about.f2.title">1.5G &ndash; 16G Range</h4>
+            <p data-i18n="about.f2.desc">8 gauge options covering fine to chunky knitwear for all seasons.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">📦</div>
+          <div>
+            <h4 data-i18n="about.f3.title">1.2M Annual Output</h4>
+            <p data-i18n="about.f3.desc">100,000 pcs monthly capacity with reliable delivery worldwide.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🌍</div>
+          <div>
+            <h4 data-i18n="about.f4.title">20+ Countries</h4>
+            <p data-i18n="about.f4.desc">Serving clients across North &amp; South America, Europe, Middle East &amp; Oceania.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Capabilities ════════ -->
+<section class="caps" id="capabilities">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="caps.tag">What We Do</span>
+    <h2 class="section-title" data-i18n="caps.title">Full-Spectrum Knitwear Manufacturing</h2>
+    <p class="section-subtitle" style="margin: 0.5rem auto 0;" data-i18n="caps.subtitle">
+      From yarn selection to finished garment, every step happens under one roof.
+    </p>
+  </div>
+  <div class="caps-grid">
+    <div class="cap-card fade-up">
+      <div class="cap-icon">🏭</div>
+      <h3 data-i18n="caps.c1.title">OEM Production</h3>
+      <p data-i18n="caps.c1.desc">3 BSCI-audited sweater factories with 1.5G&ndash;16G machines. Computer jacquard, pointelle, and 2-in-1 knit+wovens at scale.</p>
+    </div>
+    <div class="cap-card fade-up">
+      <div class="cap-icon">🎨</div>
+      <h3 data-i18n="caps.c2.title">ODM Development</h3>
+      <p data-i18n="caps.c2.desc">Transform sketches into production-ready samples. In-house trend research and gauge-adaptive design for seasonal collections.</p>
+    </div>
+    <div class="cap-card fade-up">
+      <div class="cap-icon">🧶</div>
+      <h3 data-i18n="caps.c3.title">Yarn Sourcing</h3>
+      <p data-i18n="caps.c3.desc">Comprehensive range: cotton, wool, acrylic, viscose, nylon plus fancy yarns (metallic, slub, feather, boucl&eacute;) &amp; sustainable fibers.</p>
+    </div>
+    <div class="cap-card fade-up">
+      <div class="cap-icon">🔬</div>
+      <h3 data-i18n="caps.c4.title">Certified Mills</h3>
+      <p data-i18n="caps.c4.desc">Cooperative mills with GRS, GOTS &amp; OEKO-TEX certifications. Full traceability from fiber to finished garment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Products ════════ -->
+<section id="products">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="products.tag">Our Work</span>
+    <h2 class="section-title" data-i18n="products.title">Knitting Capabilities &amp; Gauge Range</h2>
+    <p class="section-subtitle" style="margin: 0.5rem auto 0;" data-i18n="products.subtitle">
+      1.5G / 3G / 5G / 6G / 7G / 12G / 14G / 16G &mdash; fine to chunky, all seasons.
+    </p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image11.png');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p1.title">Fine Gauge 12&ndash;16G</h4>
+        <span data-i18n="products.p1.desc">Lightweight Merino &amp; Cotton</span>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image2.png');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p2.title">Mid Gauge 7G</h4>
+        <span data-i18n="products.p2.desc">Classic Crewnecks &amp; Cardigans</span>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image7.jpeg');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p3.title">Computer Jacquard</h4>
+        <span data-i18n="products.p3.desc">Intricate Patterns &amp; Pointelle</span>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image3.jpeg');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p4.title">Chunky 1.5&ndash;5G</h4>
+        <span data-i18n="products.p4.desc">Cozy Winter Knits &amp; Outerwear</span>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image8.jpeg');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p5.title">2-in-1 Knit + Woven</h4>
+        <span data-i18n="products.p5.desc">Mixed-Media Statement Pieces</span>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img" style="background-image: url('images/image4.jpeg');"></div>
+      <div class="product-overlay">
+        <h4 data-i18n="products.p6.title">Fancy &amp; Sustainable</h4>
+        <span data-i18n="products.p6.desc">Slub, Boucl&eacute;, Recycled Yarns</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Process ════════ -->
+<section class="process" id="process">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="process.tag">How We Work</span>
+    <h2 class="section-title" data-i18n="process.title">From Yarn to Garment</h2>
+    <p class="section-subtitle" style="margin: 0.5rem auto 0;" data-i18n="process.subtitle">
+      A seamless six-stage process that ensures quality at every checkpoint.
+    </p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step fade-up">
+      <div class="process-num">01</div>
+      <h4 data-i18n="process.s1.title">Yarn Selection</h4>
+      <p data-i18n="process.s1.desc">Source premium yarns to match your spec &mdash; color, count, &amp; composition.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-num">02</div>
+      <h4 data-i18n="process.s2.title">Design &amp; Sampling</h4>
+      <p data-i18n="process.s2.desc">Tech pack review, stitch programming, &amp; first prototype within 7 days.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-num">03</div>
+      <h4 data-i18n="process.s3.title">Panel Knitting</h4>
+      <p data-i18n="process.s3.desc">Computerized flat-bed &amp; circular machines produce precision panels.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-num">04</div>
+      <h4 data-i18n="process.s4.title">Linking &amp; Assembly</h4>
+      <p data-i18n="process.s4.desc">Skilled workers hand-link seams for invisible, durable joins.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-num">05</div>
+      <h4 data-i18n="process.s5.title">Wash &amp; Finish</h4>
+      <p data-i18n="process.s5.desc">Controlled washing, softening, &amp; pressing for perfect hand-feel.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-num">06</div>
+      <h4 data-i18n="process.s6.title">QC &amp; Packing</h4>
+      <p data-i18n="process.s6.desc">100% inspection, AQL 2.5 standard, export-ready packaging.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Factory Tour ════════ -->
+<section id="factory" class="factory">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="factory.tag">Factory Tour</span>
+    <h2 class="section-title" data-i18n="factory.title">Inside Our Production Network</h2>
+    <p class="section-subtitle" style="margin: 0.5rem auto 0;" data-i18n="factory.subtitle">
+      A glimpse into the audited partner facilities that produce every garment we deliver.
+    </p>
+  </div>
+  <div class="factory-gallery fade-up">
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image7.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f1">Computerized Flat Knitting</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image8.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f2">Linking Workshop</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image3.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f3">Yarn Winding</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image4.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f4">Yarn Dyeing House</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image5.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f5">Dyeing Hall</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image6.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f6">Yarn Package Equipment</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image9.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f7">Ironing &amp; Pressing</span></div>
+    </div>
+    <div class="factory-item">
+      <div class="factory-img" style="background-image: url('images/image10.jpeg');"></div>
+      <div class="factory-item-overlay"><span data-i18n="factory.f8">Final Inspection</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Quality ════════ -->
+<section id="quality">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="quality.tag">Certifications</span>
+    <h2 class="section-title" data-i18n="quality.title">Quality You Can Trust</h2>
+  </div>
+  <div class="quality-grid">
+    <div class="quality-card fade-up">
+      <div class="quality-icon">🏭</div>
+      <h4 data-i18n="quality.q1.title">BSCI Audited</h4>
+      <p data-i18n="quality.q1.desc">3 sweater factories certified by Amfori BSCI for social compliance &amp; ethical manufacturing.</p>
+    </div>
+    <div class="quality-card fade-up">
+      <div class="quality-icon">♻️</div>
+      <h4 data-i18n="quality.q2.title">GRS &amp; RWS Certified</h4>
+      <p data-i18n="quality.q2.desc">2 factories with GRS (Global Recycled Standard) &amp; RWS (Responsible Wool Standard).</p>
+    </div>
+    <div class="quality-card fade-up">
+      <div class="quality-icon">🌱</div>
+      <h4 data-i18n="quality.q3.title">GOTS &amp; OEKO-TEX</h4>
+      <p data-i18n="quality.q3.desc">Cooperative mills certified for organic textiles and harmful-substance-free processing.</p>
+    </div>
+    <div class="quality-card fade-up">
+      <div class="quality-icon">📊</div>
+      <h4 data-i18n="quality.q4.title">HIGG / ICS / SLOP / FEM</h4>
+      <p data-i18n="quality.q4.desc">1 factory with full environmental &amp; social performance verification suite.</p>
+    </div>
+    <div class="quality-card fade-up">
+      <div class="quality-icon">✅</div>
+      <h4 data-i18n="quality.q5.title">SEDEX Qualified</h4>
+      <p data-i18n="quality.q5.desc">1 factory with SEDEX SMETA audit for responsible sourcing and supply chain transparency.</p>
+    </div>
+    <div class="quality-card fade-up">
+      <div class="quality-icon">🔗</div>
+      <h4 data-i18n="quality.q6.title">Full Traceability</h4>
+      <p data-i18n="quality.q6.desc">End-to-end visibility from certified yarn mills to finished garment inspection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Clients ════════ -->
+<section class="clients">
+  <div class="section-header fade-up">
+    <span class="section-tag" data-i18n="clients.tag">Global Markets &bull; 全球市场</span>
+    <h2 class="section-title" data-i18n="clients.title">Serving Both Hemispheres</h2>
+    <p class="section-subtitle" style="margin: 0.5rem auto 0;" data-i18n="clients.subtitle">
+      Our sweater business spans 20+ countries across North &amp; South America, Europe, the Middle East, and Oceania.
+    </p>
+  </div>
+  <div class="client-logos fade-up">
+    <div class="client-logo">USA &amp; Canada<br><small style="font-size:0.7rem;color:var(--text-light);">美国 · 加拿大</small></div>
+    <div class="client-logo">France &amp; Spain &amp; UK<br><small style="font-size:0.7rem;color:var(--text-light);">法国 · 西班牙 · 英国</small></div>
+    <div class="client-logo">Poland &amp; Hungary<br><small style="font-size:0.7rem;color:var(--text-light);">波兰 · 匈牙利</small></div>
+    <div class="client-logo">UAE &amp; Israel &amp; India<br><small style="font-size:0.7rem;color:var(--text-light);">阿联酋 · 以色列 · 印度</small></div>
+    <div class="client-logo">Peru · Chile · Colombia<br><small style="font-size:0.7rem;color:var(--text-light);">秘鲁 · 智利 · 哥伦比亚等</small></div>
+    <div class="client-logo">Australia &amp; New Zealand<br><small style="font-size:0.7rem;color:var(--text-light);">澳大利亚 · 新西兰</small></div>
+  </div>
+</section>
+
+<!-- ════════ Contact ════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <span class="section-tag" data-i18n="contact.tag">Get in Touch &bull; 联系我们</span>
+      <h3 style="margin: 0.8rem 0 1rem;" data-i18n="contact.title">期待与更多客户建立<br>长久的合作关系！</h3>
+      <p data-i18n="contact.desc">
+        We look forward to building long-term partnerships with new customers.
+        Whether you have a complete tech pack or just a concept, our team is ready to help.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">👤</div>
+        <span data-i18n="contact.kerry">Kerry  /  kerry@jandc.cn  /  +86 138-5162-6111</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <span data-i18n="contact.address">Room 1109-1110, 11F, Phoenix Herui Building<br>No.389 South Taiping Road, Qinhuai District<br>210002 Nanjing, Jiangsu, P.R.China</span>
+      </div>
+    <form class="contact-form fade-up" id="contactForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label data-i18n="form.name">Full Name *</label>
+          <input type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label data-i18n="form.company">Company *</label>
+          <input type="text" placeholder="Your company" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label data-i18n="form.email">Email *</label>
+          <input type="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-field">
+          <label data-i18n="form.phone">Phone</label>
+          <input type="tel" placeholder="+XX XXXX XXXX">
+        </div>
+      </div>
+      <div class="form-field">
+        <label data-i18n="form.interest">I'm interested in</label>
+        <select>
+          <option data-i18n="form.interest.opt1">OEM Production</option>
+          <option data-i18n="form.interest.opt2">ODM Design &amp; Development</option>
+          <option data-i18n="form.interest.opt3">Custom Sampling</option>
+          <option data-i18n="form.interest.opt4">Factory Visit</option>
+          <option data-i18n="form.interest.opt5">General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="form.message">Message</label>
+        <textarea placeholder="Tell us about your project &mdash; quantities, materials, timeline..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self: flex-start;" data-i18n="form.submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ════════ Footer ════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Nanjing J&amp;C Trading">
+      <p data-i18n="footer.desc">NANJING J&amp;C TRADING CO.,LTD<br>Better Quality, Best Price &mdash; Since 2006<br>诚信为本，开拓创新</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.nav_title">Navigation</h4>
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#products">Products</a>
+      <a href="#process">Process</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.svc_title">Services</h4>
+      <a href="#">OEM Production</a>
+      <a href="#">ODM Development</a>
+      <a href="#">Custom Sampling</a>
+      <a href="#">Yarn Sourcing</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact_title">Contact</h4>
+      <a href="#">kerry@jandc.cn</a>
+      <a href="#">+86 138-5162-6111</a>
+      <a href="#">Nanjing, Jiangsu, China</a>
+    </div>
+  </div>
+  <div class="footer-bottom" data-i18n="footer.copyright">
+    &copy; 2024 NANJING J&amp;C TRADING CO.,LTD. All rights reserved.  &mdash;  南京杰之诚贸易有限公司
+  </div>
+</footer>
+
+<!-- ════════ Scripts ════════ -->
+<script>
+  // ── Nav scroll effect ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // ── Smooth scroll for nav links ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── Fade-up intersection observer ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Form submission ──
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button');
+    const original = btn.textContent;
+    const lang = currentLang === 'zh' ? '已发送！我们会尽快联系您。' : 'Sent! We\'ll be in touch soon.';
+    btn.textContent = lang;
+    btn.style.background = '#4A7C59';
+    btn.style.borderColor = '#4A7C59';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+    }, 3000);
+    this.reset();
+  });
+
+  // ═══════════════════════════════════════════
+  //  I18N — Chinese / English Toggle
+  // ═══════════════════════════════════════════
+  const I18N = {
+    'nav.about':        { en: 'About', zh: '关于我们' },
+    'nav.capabilities':  { en: 'Capabilities', zh: '核心能力' },
+    'nav.products':      { en: 'Products', zh: '产品系列' },
+    'nav.factory':       { en: 'Factory', zh: '工厂实景' },
+    'nav.process':       { en: 'Process', zh: '工艺流程' },
+    'nav.quality':       { en: 'Quality', zh: '质量认证' },
+    'nav.inquire':       { en: 'Inquire', zh: '询价咨询' },
+    'hero.tag':          { en: 'Est. 2006 &bull; Nanjing, China &bull; 南京杰之诚', zh: '南京杰之诚贸易有限公司 &bull; 成立于2006年' },
+    'hero.title':         { en: '<em>Better Quality</em>, Best Price', zh: '<em>诚信为本</em>，开拓创新' },
+    'hero.subtitle':      { en: 'NANJING J&amp;C TRADING CO.,LTD &mdash; a trusted knitwear sourcing partner with professional manufacturing expertise. Guided by integrity and innovation, we deliver premium sweaters to 20+ countries across both hemispheres.', zh: '南京杰之诚贸易有限公司&mdash;&mdash;值得信赖的针织毛衫专业采购伙伴。以"诚信为本、开拓创新"为宗旨，将高品质毛衫产品出口到全球20多个国家和地区。' },
+    'hero.btn_quote':     { en: 'Request a Quote', zh: '在线询价' },
+    'hero.btn_process':    { en: 'Our Process', zh: '工艺流程' },
+    'trust.years':         { en: 'Years of Experience', zh: '年行业经验' },
+    'trust.annual':        { en: 'Annual Output (pcs)', zh: '年产量（件）' },
+    'trust.monthly':       { en: 'Monthly Capacity (pcs)', zh: '月产能（件）' },
+    'trust.countries':     { en: 'Export Countries', zh: '出口国家' },
+    'about.tag':           { en: 'About Us &bull; 关于我们', zh: '关于我们' },
+    'about.title':         { en: 'Better Quality, Best Price', zh: '专业针织 品质为先' },
+    'about.showroom':      { en: 'Nanjing Sample Showroom', zh: '南京展厅实景' },
+    'about.p1':            { en: 'Since establishment in 2006, NANJING J&amp;C has earned an outstanding reputation in sweater exports through professional manufacturing expertise. Guided by the principles of <strong>integrity and innovation</strong>, we have achieved steady growth under our core philosophy: "Better Quality, Best Price."', zh: '南京杰之诚贸易有限公司成立于2006年，凭借在毛针织行业专业的制造经验和水平，已稳稳扎根于针织毛衫出口领域。公司始终以<strong>"诚信为本、开拓创新"</strong>为发展根本，以专业知识为核心、产品质量为生命、客户为上帝、具有竞争力的价格为目标，赢得了越来越多海内外客户的青睐。' },
+    'about.p2':            { en: '', zh: '' },
+    'about.f1.title':      { en: '3 Audited Factories', zh: '3家验厂合作工厂' },
+    'about.f1.desc':       { en: 'BSCI, SEDEX, HIGG, ICS, SLOP &amp; FEM verified production network.', zh: 'BSCI、SEDEX、HIGG、ICS、SLOP、FEM认证的生产网络。' },
+    'about.f2.title':      { en: '1.5G &ndash; 16G Range', zh: '1.5G - 16G 全针型覆盖' },
+    'about.f2.desc':       { en: '8 gauge options covering fine to chunky knitwear for all seasons.', zh: '8种针型选择，覆盖精纺到粗针，满足四季产品需求。' },
+    'about.f3.title':      { en: '1.2M Annual Output', zh: '120万年产量' },
+    'about.f3.desc':       { en: '100,000 pcs monthly capacity with reliable delivery worldwide.', zh: '月产能10万件，可靠交付全球市场。' },
+    'about.f4.title':      { en: '20+ Countries', zh: '20+出口国家' },
+    'about.f4.desc':       { en: 'Serving clients across North &amp; South America, Europe, Middle East &amp; Oceania.', zh: '客户遍布北美、南美、欧洲、中东及大洋洲。' },
+    'caps.tag':            { en: 'What We Do', zh: '核心业务' },
+    'caps.title':          { en: 'Full-Spectrum Knitwear Manufacturing', zh: '全面的针织制造服务' },
+    'caps.subtitle':       { en: 'From yarn selection to finished garment, every step happens under one roof.', zh: '从纱线选择到成衣交付，全流程一站式服务。' },
+    'caps.c1.title':       { en: 'OEM Production', zh: 'OEM 代工生产' },
+    'caps.c1.desc':        { en: '3 BSCI-audited sweater factories with 1.5G&ndash;16G machines. Computer jacquard, pointelle, and 2-in-1 knit+wovens at scale.', zh: '3家BSCI验厂的毛衫工厂，覆盖1.5G-16G机型。电脑提花、挑孔、针织+梭织拼接等规模化生产。' },
+    'caps.c2.title':       { en: 'ODM Development', zh: 'ODM 设计研发' },
+    'caps.c2.desc':        { en: 'Transform sketches into production-ready samples. In-house trend research and gauge-adaptive design for seasonal collections.', zh: '将设计稿转化为可量产样衣。内部趋势研究，针型适配设计，支持季节系列开发。' },
+    'caps.c3.title':       { en: 'Yarn Sourcing', zh: '纱线采购' },
+    'caps.c3.desc':        { en: 'Comprehensive range: cotton, wool, acrylic, viscose, nylon plus fancy yarns (metallic, slub, feather, boucl&eacute;) &amp; sustainable fibers.', zh: '全品类纱线：棉、羊毛、腈纶、粘胶、尼龙，以及花式纱（金银丝、竹节纱、羽毛纱、圈圈纱）和环保纤维。' },
+    'caps.c4.title':       { en: 'Certified Mills', zh: '认证纱厂合作' },
+    'caps.c4.desc':        { en: 'Cooperative mills with GRS, GOTS &amp; OEKO-TEX certifications. Full traceability from fiber to finished garment.', zh: '合作纱厂持有GRS、GOTS、OEKO-TEX认证，从纤维到成衣全链路可追溯。' },
+    'products.tag':         { en: 'Our Work', zh: '产品展示' },
+    'products.title':       { en: 'Knitting Capabilities &amp; Gauge Range', zh: '针织能力与针型范围' },
+    'products.subtitle':    { en: '1.5G / 3G / 5G / 6G / 7G / 12G / 14G / 16G &mdash; fine to chunky, all seasons.', zh: '1.5G / 3G / 5G / 6G / 7G / 12G / 14G / 16G — 从精纺到粗针，四季皆宜。' },
+    'products.p1.title':    { en: 'Fine Gauge 12&ndash;16G', zh: '精纺 12-16G' },
+    'products.p1.desc':     { en: 'Lightweight Merino &amp; Cotton', zh: '轻薄美丽诺羊毛与棉质系列' },
+    'products.p2.title':    { en: 'Mid Gauge 7G', zh: '中针 7G' },
+    'products.p2.desc':     { en: 'Classic Crewnecks &amp; Cardigans', zh: '经典圆领衫与开衫' },
+    'products.p3.title':    { en: 'Computer Jacquard', zh: '电脑提花' },
+    'products.p3.desc':     { en: 'Intricate Patterns &amp; Pointelle', zh: '复杂图案与挑孔工艺' },
+    'products.p4.title':    { en: 'Chunky 1.5&ndash;5G', zh: '粗针 1.5-5G' },
+    'products.p4.desc':     { en: 'Cozy Winter Knits &amp; Outerwear', zh: '温暖冬款与针织外套' },
+    'products.p5.title':    { en: '2-in-1 Knit + Woven', zh: '针织+梭织拼接' },
+    'products.p5.desc':     { en: 'Mixed-Media Statement Pieces', zh: '混合面料的特色单品' },
+    'products.p6.title':    { en: 'Fancy &amp; Sustainable', zh: '花式纱与环保系列' },
+    'products.p6.desc':     { en: 'Slub, Boucl&eacute;, Recycled Yarns', zh: '竹节纱、圈圈纱、再生纤维' },
+    'process.tag':          { en: 'How We Work', zh: '工作流程' },
+    'process.title':        { en: 'From Yarn to Garment', zh: '从纱线到成衣' },
+    'process.subtitle':     { en: 'A seamless six-stage process that ensures quality at every checkpoint.', zh: '无缝衔接的六步流程，确保每个环节的品质把控。' },
+    'process.s1.title':     { en: 'Yarn Selection', zh: '纱线筛选' },
+    'process.s1.desc':      { en: 'Source premium yarns to match your spec &mdash; color, count, &amp; composition.', zh: '根据客户规格采购优质纱线——颜色、支数、成分精准匹配。' },
+    'process.s2.title':     { en: 'Design &amp; Sampling', zh: '设计打样' },
+    'process.s2.desc':      { en: 'Tech pack review, stitch programming, &amp; first prototype within 7 days.', zh: '工艺单审核、针织编程，7天内完成首件样衣。' },
+    'process.s3.title':     { en: 'Panel Knitting', zh: '织片生产' },
+    'process.s3.desc':      { en: 'Computerized flat-bed &amp; circular machines produce precision panels.', zh: '电脑横机与圆机精准生产织片。' },
+    'process.s4.title':     { en: 'Linking &amp; Assembly', zh: '缝合组装' },
+    'process.s4.desc':      { en: 'Skilled workers hand-link seams for invisible, durable joins.', zh: '熟练工人手工套口缝合，实现隐形耐久的接缝。' },
+    'process.s5.title':     { en: 'Wash &amp; Finish', zh: '洗水整理' },
+    'process.s5.desc':      { en: 'Controlled washing, softening, &amp; pressing for perfect hand-feel.', zh: '精确控制的洗水、柔化和整烫，打造完美手感。' },
+    'process.s6.title':     { en: 'QC &amp; Packing', zh: '质检包装' },
+    'process.s6.desc':      { en: '100% inspection, AQL 2.5 standard, export-ready packaging.', zh: '100%全检，AQL 2.5标准，出口级包装。' },
+    'factory.tag':          { en: 'Factory Tour', zh: '工厂实景' },
+    'factory.title':        { en: 'Inside Our Production Network', zh: '走进我们的生产网络' },
+    'factory.subtitle':     { en: 'A glimpse into the audited partner facilities that produce every garment we deliver.', zh: '一览经过验厂的合作工厂，每一件产品都源自这里。' },
+    'factory.f1':           { en: 'Computerized Flat Knitting', zh: '电脑横机车间' },
+    'factory.f2':           { en: 'Linking Workshop', zh: '套口缝合车间' },
+    'factory.f3':           { en: 'Yarn Winding', zh: '络筒车间' },
+    'factory.f4':           { en: 'Yarn Dyeing House', zh: '纱线染色' },
+    'factory.f5':           { en: 'Dyeing Hall', zh: '染整车间' },
+    'factory.f6':           { en: 'Yarn Package Equipment', zh: '筒子染色设备' },
+    'factory.f7':           { en: 'Ironing &amp; Pressing', zh: '整烫车间' },
+    'factory.f8':           { en: 'Final Inspection', zh: '成品检验' },
+    'quality.tag':          { en: 'Certifications', zh: '资质认证' },
+    'quality.title':        { en: 'Quality You Can Trust', zh: '值得信赖的品质' },
+    'quality.q1.title':     { en: 'BSCI Audited', zh: 'BSCI 验厂认证' },
+    'quality.q1.desc':      { en: '3 sweater factories certified by Amfori BSCI for social compliance &amp; ethical manufacturing.', zh: '3家毛衫工厂通过Amfori BSCI社会责任与道德生产认证。' },
+    'quality.q2.title':     { en: 'GRS &amp; RWS Certified', zh: 'GRS & RWS 认证' },
+    'quality.q2.desc':      { en: '2 factories with GRS (Global Recycled Standard) &amp; RWS (Responsible Wool Standard).', zh: '2家工厂持有GRS（全球回收标准）与RWS（责任羊毛标准）认证。' },
+    'quality.q3.title':     { en: 'GOTS &amp; OEKO-TEX', zh: 'GOTS & OEKO-TEX' },
+    'quality.q3.desc':      { en: 'Cooperative mills certified for organic textiles and harmful-substance-free processing.', zh: '合作纱厂通过有机纺织品及无害物质加工认证。' },
+    'quality.q4.title':     { en: 'HIGG / ICS / SLOP / FEM', zh: 'HIGG / ICS / SLOP / FEM' },
+    'quality.q4.desc':      { en: '1 factory with full environmental &amp; social performance verification suite.', zh: '1家工厂通过完整的环境与社会绩效验证体系。' },
+    'quality.q5.title':     { en: 'SEDEX Qualified', zh: 'SEDEX 认证' },
+    'quality.q5.desc':      { en: '1 factory with SEDEX SMETA audit for responsible sourcing and supply chain transparency.', zh: '1家工厂通过SEDEX SMETA审核，确保负责任采购与供应链透明。' },
+    'quality.q6.title':     { en: 'Full Traceability', zh: '全链路可追溯' },
+    'quality.q6.desc':      { en: 'End-to-end visibility from certified yarn mills to finished garment inspection.', zh: '从认证纱厂到成衣检验的端到端可视化追溯。' },
+    'clients.tag':          { en: 'Global Markets &bull; 全球市场', zh: '全球市场' },
+    'clients.title':        { en: 'Serving Both Hemispheres', zh: '服务南北半球' },
+    'clients.subtitle':     { en: 'Our sweater business spans 20+ countries across North &amp; South America, Europe, the Middle East, and Oceania.', zh: '我们的毛衫业务覆盖北美、南美、欧洲、中东及大洋洲的20多个国家和地区。' },
+    'contact.tag':          { en: 'Get in Touch &bull; 联系我们', zh: '联系我们' },
+    'contact.title':        { en: 'Let\'s Build Something<br>Great Together', zh: '期待与更多客户建立<br>长久的合作关系！' },
+    'contact.desc':         { en: 'We look forward to building long-term partnerships with new customers. Whether you have a complete tech pack or just a concept, our team is ready to help.', zh: '无论您有完整的技术工艺包还是仅仅一个创意概念，我们都期待与您建立长期的合作关系，我们的团队随时为您服务。' },
+    'contact.kerry':        { en: 'Kerry  /  kerry@jandc.cn  /  +86 138-5162-6111', zh: 'Kerry  /  kerry@jandc.cn  /  +86 138-5162-6111' },
+    'contact.address':      { en: 'Room 1109-1110, 11F, Phoenix Herui Building<br>No.389 South Taiping Road, Qinhuai District<br>210002 Nanjing, Jiangsu, P.R.China', zh: '江苏省南京市秦淮区太平南路389号<br>凤凰和睿大厦11楼1109-1110室<br>邮编：210002' },
+    'form.name':            { en: 'Full Name', zh: '姓名' },
+    'form.company':         { en: 'Company', zh: '公司名称' },
+    'form.email':           { en: 'Email', zh: '电子邮箱' },
+    'form.phone':           { en: 'Phone', zh: '电话' },
+    'form.interest':        { en: 'I\'m interested in', zh: '我感兴趣的方向' },
+    'form.interest.opt1':   { en: 'OEM Production', zh: 'OEM 代工生产' },
+    'form.interest.opt2':   { en: 'ODM Design &amp; Development', zh: 'ODM 设计研发' },
+    'form.interest.opt3':   { en: 'Custom Sampling', zh: '定制打样' },
+    'form.interest.opt4':   { en: 'Factory Visit', zh: '工厂参观' },
+    'form.interest.opt5':   { en: 'General Inquiry', zh: '一般咨询' },
+    'form.message':         { en: 'Message', zh: '留言' },
+    'form.submit':          { en: 'Send Inquiry', zh: '发送询价' },
+    'footer.desc':          { en: 'NANJING J&amp;C TRADING CO.,LTD<br>Better Quality, Best Price &mdash; Since 2006<br>诚信为本，开拓创新', zh: '南京杰之诚贸易有限公司<br>Better Quality, Best Price &mdash; 始于2006<br>诚信为本，开拓创新' },
+    'footer.nav_title':     { en: 'Navigation', zh: '导航' },
+    'footer.svc_title':     { en: 'Services', zh: '服务' },
+    'footer.contact_title': { en: 'Contact', zh: '联系方式' },
+    'footer.copyright':     { en: '&copy; 2024 NANJING J&amp;C TRADING CO.,LTD. All rights reserved.  &mdash;  南京杰之诚贸易有限公司', zh: '&copy; 2024 南京杰之诚贸易有限公司 版权所有' }
+  };
+
+  let currentLang = localStorage.getItem('jnc_lang') || 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('jnc_lang', lang);
+
+    // Update toggle buttons
+    document.querySelectorAll('.lang-opt').forEach(el => {
+      el.classList.toggle('active', el.dataset.lang === lang);
+    });
+
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (I18N[key] && I18N[key][lang] !== undefined) {
+        el.innerHTML = I18N[key][lang];
+        el.style.display = I18N[key][lang] === '' ? 'none' : '';
+      }
+    });
+
+    // Update placeholders for form inputs
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      if (I18N[key] && I18N[key][lang]) {
+        el.placeholder = I18N[key][lang].replace(/<[^>]*>/g, '');
+      }
+    });
+
+    // Update select options
+    document.querySelectorAll('select option[data-i18n]').forEach(opt => {
+      const key = opt.dataset.i18n;
+      if (I18N[key] && I18N[key][lang]) {
+        opt.textContent = I18N[key][lang];
+      }
+    });
+  }
+
+  // Language switch click handlers
+  document.querySelectorAll('.lang-opt').forEach(el => {
+    el.addEventListener('click', function() {
+      setLang(this.dataset.lang);
+    });
+  });
+
+  // Apply saved language on load
+  setLang(currentLang);
+</script>
+
+</body>
+</html>
